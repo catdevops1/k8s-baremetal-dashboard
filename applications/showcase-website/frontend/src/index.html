@@ -78,7 +78,7 @@
                 </div>
                 <div class="space-y-2 text-sm">
                     <div class="flex justify-between items-center">
-                        <span class="text-gray-300">master-node</span>
+                        <span class="text-gray-300">master-borg</span>
                         <span class="text-green-400"><i class="fas fa-check-circle mr-1"></i>Ready</span>
                     </div>
                     <div class="flex justify-between items-center">
@@ -362,7 +362,7 @@
                 'kubectl get svc -A',
                 'kubectl get ingress -A',
                 'kubectl top nodes',
-                'kubectl describe node master-node'
+                'kubectl describe node master-borg'
             ].join('\\n');
             
             if (navigator.clipboard) {
@@ -376,7 +376,7 @@
         function showArchitecture() {
             alert('Kubernetes Cluster Architecture:\\n\\n' +
                   '🏗️ 3-Node Bare Metal Setup\\n' +
-                  '├── master-node (Control Plane)\\n' +
+                  '├── master-borg (Control Plane)\\n' +
                   '├── node01.local (Worker)\\n' +
                   '└── node02 (Worker)\\n\\n' +
                   '🌐 Networking:\\n' +

@@ -28,30 +28,30 @@ data:
             try_files /metrics.html =404;
         }
 
-        # Master node: 192.168.4.100
+        # Master node: master-borg (192.168.4.41)
         location /node/master/cpu {
-            proxy_pass http://192.168.4.100:19999/api/v1/data?chart=system.cpu&after=-300&format=json;
+            proxy_pass http://192.168.4.41:19999/api/v1/data?chart=system.cpu&after=-300&format=json;
             proxy_set_header Host $host;
             proxy_connect_timeout 5s;
             proxy_read_timeout 10s;
         }
 
         location /node/master/memory {
-            proxy_pass http://192.168.4.100:19999/api/v1/data?chart=system.ram&after=-300&format=json;
+            proxy_pass http://192.168.4.41:19999/api/v1/data?chart=system.ram&after=-300&format=json;
             proxy_set_header Host $host;
             proxy_connect_timeout 5s;
             proxy_read_timeout 10s;
         }
 
         location /node/master/load {
-            proxy_pass http://192.168.4.100:19999/api/v1/data?chart=system.load&after=-300&format=json;
+            proxy_pass http://192.168.4.41:19999/api/v1/data?chart=system.load&after=-300&format=json;
             proxy_set_header Host $host;
             proxy_connect_timeout 5s;
             proxy_read_timeout 10s;
         }
 
         location /node/master/uptime {
-            proxy_pass http://192.168.4.100:19999/api/v1/data?chart=system.uptime&after=-60&format=json;
+            proxy_pass http://192.168.4.41:19999/api/v1/data?chart=system.uptime&after=-60&format=json;
             proxy_set_header Host $host;
             proxy_connect_timeout 5s;
             proxy_read_timeout 10s;
@@ -187,7 +187,7 @@ data:
 
         # API endpoints (UPDATED)
         location /api/status {
-            return 200 '{"status":"healthy","nodes":{"master":"192.168.4.100","worker1":"192.168.4.101","worker2":"192.168.4.102","worker3":"192.168.4.103","worker4":"192.168.4.104"}}\n';
+            return 200 '{"status":"healthy","nodes":{"master":"192.168.4.41","worker1":"192.168.4.101","worker2":"192.168.4.102","worker3":"192.168.4.103","worker4":"192.168.4.104"}}\n';
             add_header Content-Type application/json;
         }
 

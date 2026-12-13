@@ -798,7 +798,7 @@ data:
             }
 
             function showCommands() {
-                const commands = 'kubectl get po -A\nkubectl get svc -A\nkubectl get ingress -A\nkubectl top nodes\nkubectl describe node master-node';
+                const commands = 'kubectl get po -A\nkubectl get svc -A\nkubectl get ingress -A\nkubectl top nodes\nkubectl describe node master-borg';
 
                 if (navigator.clipboard) {
                     navigator.clipboard.writeText(commands).then(function() {
@@ -815,7 +815,7 @@ data:
             function showArchitecture() {
                 const architecture = 'Kubernetes Cluster Architecture:\n' +
                                      '🗄️ 5-Node Bare Metal Setup\n' +
-                                     '├── master-node (Control Plane)\n' +
+                                     '├── master-borg (Control Plane)\n' +
                                      '├── node01.local (Worker)\n' +
                                      '├── node02 (Worker)\n' +
                                      '├── node03 (Worker)\n' +
